@@ -20,6 +20,9 @@
     position: relative;
     width: 95%;
     max-width: 32rem;
+    // Everything inside is sized in cqi (1cqi = 1% of the card's width),
+    // so the text scales with the card rather than the viewport.
+    container-type: inline-size;
     border-radius: 7%;
     border: clamp(2px, 0.5vmin, 4px) solid var(--border);
   }
@@ -75,9 +78,9 @@
       transparent 5%
     );
     background-position: 0% 0%;
-    background-size: clamp(16px, 5vmin, 40px) clamp(16px, 5vmin, 40px);
+    background-size: 8cqi 8cqi;
     height: 100%;
-    padding: clamp(1rem, 5vmin, 2.5rem);
+    padding: 8cqi;
     position: relative;
     transition: background-position 350ms ease;
     width: 100%;
@@ -92,23 +95,23 @@
   }
   
   .card:hover .card-title{
-    font-size: clamp(1.3rem, 6vmin, 2.65rem);
+    font-size: 8.4cqi;
   }
 
   .card-title {
-    font-size: clamp(1.25rem, 5.7vmin, 2.5rem);
+    font-size: 8cqi;
     transition: font-size 350ms ease;
   }
 
   .card-subtitle {
-    font-size: clamp(0.8rem, 3vmin, 1.3rem);
-    margin-top: clamp(0.5rem, 2vmin, 1rem);
+    font-size: 4.2cqi;
+    margin-top: 3cqi;
     padding-top: 3%;
   }
   
   .card-subtitle-word {
     display: inline-block;
-    margin: 0vmin 0.3vmin;
+    margin: 0 0.5cqi;
     opacity: 0;
     position: relative;  
     transform: translateY(40%);
@@ -118,9 +121,9 @@
   .card-icon {
     bottom: 0px;
     color: rgba(255, 255, 255, 0.5);
-    font-size: clamp(1.5rem, 7vmin, 3rem);
+    font-size: 10cqi;
     left: 0px;
-    margin: clamp(1rem, 5vmin, 2.5rem);
+    margin: 8cqi;
     position: absolute;
     transition: color 250ms ease;
     z-index: 2;
