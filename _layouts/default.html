@@ -24,21 +24,16 @@
 
     <div id="blob"></div>
     <script>
-      const blob = document.getElementById("blob");
-      // document.body.onpointermove = event => {
-      //   const { clientX, clientY } = event;
-
-      //   blob.style.left = `${clientX}px`;
-      //   blob.style.top = `${clientY}px`;
-      // }
-      document.addEventListener('mousemove', function(event) {
-        var x = event.clientX + window.pageXOffset;
-        var y = event.clientY + window.pageYOffset;
-        blob.animate({
-          left: `${x}px`,
-          top:  `${y}px`
-        }, {duration: 3000, fill: "forwards"});
-      });
+      // Blurred blob that lazily follows the mouse (styles in _sass/minimal-mistakes/_home.scss).
+      (function () {
+        const blob = document.getElementById("blob");
+        document.addEventListener("mousemove", event => {
+          blob.animate({
+            left: `${event.clientX + window.scrollX}px`,
+            top: `${event.clientY + window.scrollY}px`,
+          }, { duration: 3000, fill: "forwards" });
+        }, { passive: true });
+      })();
     </script>
 
     <div class="initial-content">

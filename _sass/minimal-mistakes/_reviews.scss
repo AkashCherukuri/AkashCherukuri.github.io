@@ -1,0 +1,94 @@
+/* ==========================================================================
+   Reviews page (_pages/Reviews/reviews_home.md)
+   ========================================================================== */
+
+// Greyscale image tile that colours in on hover.
+.image-button {
+  display: inline-block;
+  max-width: 100%;
+  padding: clamp(2em, 6vw, 3em) clamp(2em, 8vw, 4em);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10%;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  filter: grayscale(100%);
+  text-decoration: none;
+  transition: filter 0.5s ease-out, transform 0.2s ease-out, box-shadow 0.2s ease-out;
+
+  &:hover {
+    filter: grayscale(0%);
+    transform: translateY(-5px);
+    box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.button-text {
+  color: #fff;
+  font-size: 1.3em;
+  font-weight: bold;
+  text-shadow: 1px 1px #000;
+}
+
+/* Game with a summary that slides out on hover (desktop)
+   The page script adds .is-open on hover and .is-shown once the width
+   transition is done.
+   ========================================================================== */
+
+.gameSumm {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 25px 0;
+}
+
+.buttonBox {
+  width: 100%;
+  text-align: center;
+  transition: width 0.3s;
+
+  .is-open & {
+    width: 40%;
+  }
+}
+
+.summ {
+  display: none;
+  width: 0;
+  opacity: 0;
+  font-weight: bold;
+  transition: width 0.3s, opacity 0.5s;
+
+  .is-open & {
+    display: block;
+    width: 60%;
+  }
+
+  .is-shown & {
+    opacity: 1;
+  }
+}
+
+// No hover on touch screens and no room side by side on narrow ones:
+// stack the button and always show the summary below it.
+@media (hover: none), (max-width: #{$medium}) {
+  .gameSumm {
+    flex-direction: column;
+  }
+
+  .buttonBox,
+  .summ {
+    width: 100%;
+  }
+
+  .summ {
+    display: block;
+    opacity: 1;
+    text-align: center;
+  }
+}

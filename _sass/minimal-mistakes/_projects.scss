@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Projects page (_pages/projects.md)
+   ========================================================================== */
+
+/* Split "right / quick" header
+   ========================================================================== */
+
+// Full-bleed wrapper in normal flow right under the masthead.
+.slider {
+  position: relative;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  border-bottom: 1px solid mix(#fff, $background-color, 20%);
+}
+
+.side {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+#left {
+  background: linear-gradient(180deg, $surface-dark, #1f020d, $surface-dark);
+}
+
+#right {
+  background: linear-gradient(180deg, $surface-dark, #1a2521, $surface-dark);
+}
+
+// Both layers place the title at the same viewport position, so it stays
+// aligned while #left is clipped by the script.
+.side .title {
+  position: absolute;
+  left: 0;
+  width: 60vw;
+  margin: 0 20vw;
+  font-family: "Roboto", $sans-serif;
+  font-size: clamp(1.75rem, 6vw, #{$type-size-1});
+  font-weight: bolder;
+  text-align: left;
+
+  @media (max-width: #{$small}) {
+    width: 80vw;
+    margin: 0 10vw;
+  }
+}
+
+.side .fancy {
+  padding-left: 5px;
+  font-family: Lobster, cursive;
+  font-size: 1.15em;
+}
+
+#left .fancy {
+  color: $accent-pink;
+}
+
+#right .fancy {
+  color: $accent-mint;
+}
+
+/* Project cards: one on top, three below; single column on narrow screens
+   ========================================================================== */
+
+#pcard-body {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 1em;
+
+  @media (max-width: #{$medium}) {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: #{$medium + 1px}) {
+  .pcard:nth-child(1) { grid-area: 1 / 2 / 2 / 3; }
+  .pcard:nth-child(2) { grid-area: 2 / 1 / 3 / 2; }
+  .pcard:nth-child(3) { grid-area: 2 / 2 / 3 / 3; }
+  .pcard:nth-child(4) { grid-area: 2 / 3 / 3 / 4; }
+}
+
+// The radial gradient behind the 1.5px inset content acts as a border that
+// lights up near the pointer (--mouse-x/y are set by the page script).
+.pcard {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  aspect-ratio: 1.6 / 1;
+  border-radius: 10px;
+  background: radial-gradient(
+    400px circle at var(--mouse-x) var(--mouse-y),
+    rgba($accent-pink, 0.5),
+    transparent 40%
+  );
+}
+
+.pcard-content {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 3px);
+  height: calc(100% - 3px);
+  margin: 1.5px;
+  padding: 1rem;
+  border-radius: inherit;
+  background-color: rgb(26, 20, 20);
+  text-align: center;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
+    background: radial-gradient(
+      800px circle at var(--mouse-x) var(--mouse-y),
+      rgba($accent-pink, 0.06),
+      transparent 40%
+    );
+    opacity: 0;
+    transition: opacity 500ms;
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* ASCII donut
+   ========================================================================== */
+
+#donut {
+  overflow-x: auto;
+  background: transparent;
+  font-size: clamp(0.55rem, 2.6vw, 1rem);
+  line-height: 1.2;
+  text-align: center;
+}

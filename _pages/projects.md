@@ -4,40 +4,38 @@ permalink: /projects/
 layout: splash
 ---
 
-<!-- divs for the header page -->
+<!-- Split header: the "quick" layer is clipped to the pointer position over the "right" layer. -->
 <div id="slider" class="slider">
   <div id="right" class="side">
     <div class="title">
-      Getting things done 
-      <span id="fancy">right.</span>   
+      Getting things done
+      <span class="fancy">right.</span>
     </div>
   </div>
   <div id="left" class="side">
     <div class="title">
-      Getting things done 
-      <span id="fancy">quick.</span>   
+      Getting things done
+      <span class="fancy">quick.</span>
     </div>
   </div>
 </div>
 
 <script>
-  const slider = document.getElementById("slider");
-  const left = document.getElementById("left");
+  (function () {
+    const slider = document.getElementById("slider");
+    const left = document.getElementById("left");
 
-  const onMove = e => {
-    const rect = slider.getBoundingClientRect();
-    const perc = Math.min(Math.max((e.clientX - rect.left) / rect.width * 100, 0), 100);
+    const onMove = e => {
+      const rect = slider.getBoundingClientRect();
+      const perc = Math.min(Math.max((e.clientX - rect.left) / rect.width * 100, 0), 100);
+      left.style.width = `${perc}%`;
+    };
 
-    left.style.width = `${perc}%`;
-  }
-
-  document.addEventListener("pointermove", onMove, { passive: true });
-  document.addEventListener("touchmove", e => onMove(e.touches[0]), { passive: true });
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("touchmove", e => onMove(e.touches[0]), { passive: true });
+  })();
 </script>
 
-<div id="prj-body">
-
-<!-- Cards for projects and stuff -->
 <div id="pcard-body">
   <div class="pcard">
     <div class="pcard-content">Offered a Pre-Placement Offer at Samsung Korea for exceptional performance!</div>
@@ -53,155 +51,78 @@ layout: splash
   </div>
 </div>
 
-<!-- Handle the effect for changing the highlights of card -->
 <script>
-document.getElementById("main").onmousemove = e => {
-  for(const card of document.getElementsByClassName("pcard")) {
-    const rect = card.getBoundingClientRect(),
-          x = e.clientX - rect.left,
-          y = e.clientY - rect.top;
-
-    card.style.setProperty("--mouse-x", `${x}px`);
-    card.style.setProperty("--mouse-y", `${y}px`);
-  };
-}
+  // Card border/glow follows the pointer (consumed by --mouse-x/--mouse-y in _projects.scss).
+  document.getElementById("main").addEventListener("pointermove", e => {
+    for (const card of document.querySelectorAll(".pcard")) {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    }
+  }, { passive: true });
 </script>
 
-
-
-  Page under construction, check back later.
+Page under construction, check back later.
 
 Look at the cool donut while you're here I guess, weee!
 
-<pre id="donut" style="text-align: center;"></pre>
-</div>
-<!-- This is the code for the rotating donut -->
+<pre id="donut"></pre>
+
 <script>
-function multiplyMatrix(mat1, mat2) {
-  // dimensions of matrices
-  const dim1 = mat1.length;
-  const dim2 = mat2[0].length;
+  // Spinning ASCII torus: sample points on the surface, rotate about the x axis,
+  // keep the nearest point per cell and shade it by how much it faces the light.
+  (function () {
+    const STEP = 0.08;          // sampling step for both surface angles
+    const R_TORUS = 5;          // distance from torus centre to tube centre
+    const R_TUBE = 2.5;         // tube radius
+    const SIZE = 18;            // grid is SIZE x SIZE cells
+    const SHADES = ".,-~:;=*$@";
+    const LIGHT = [-1, -1, 1].map(c => c / Math.sqrt(3));
+    const elem = document.getElementById("donut");
 
-  // check if matrix multiplication is possible
-  if (mat1[0].length !== mat2.length) {
-    console.error("Matrices cannot be multiplied");
-    return null;
-  }
+    function draw(angle) {
+      const screen = Array.from({ length: SIZE }, () => Array(SIZE).fill(" "));
+      const depth = Array.from({ length: SIZE }, () => Array(SIZE).fill(-Infinity));
+      const cosA = Math.cos(angle), sinA = Math.sin(angle);
 
-  // create result matrix
-  const result = new Array(dim1);
-  for (let i = 0; i < dim1; i++) {
-    result[i] = new Array(dim2).fill(0);
-  }
+      for (let theta = 0; theta < 2 * Math.PI; theta += STEP) {
+        const cosT = Math.cos(theta), sinT = Math.sin(theta);
+        for (let phi = 0; phi < 2 * Math.PI; phi += STEP) {
+          const cosP = Math.cos(phi), sinP = Math.sin(phi);
 
-  // multiply matrices
-  for (let i = 0; i < dim1; i++) {
-    for (let j = 0; j < dim2; j++) {
-      for (let k = 0; k < mat1[0].length; k++) {
-        result[i][j] += mat1[i][k] * mat2[k][j];
-      }
-    }
-  }
+          // Point on the torus, then rotated about the x axis.
+          const r = R_TORUS - R_TUBE * cosP;
+          const x = r * cosT;
+          const py = r * sinT, pz = R_TUBE * sinP;
+          const y = cosA * py - sinA * pz;
+          const z = sinA * py + cosA * pz;
 
-  return result;
-}
+          const row = Math.floor(x + SIZE / 2);
+          const col = Math.floor(y + SIZE / 2);
+          if (z <= depth[row][col]) continue;
+          depth[row][col] = z;
 
-const INC = 0.08; // Increments of THETA and PHI
-const R_TOR = 5;
-const R_DON = 2.5;
+          // Surface normal, rotated the same way, dotted with the light direction.
+          const nx = -cosT * cosP, ny0 = -sinT * cosP, nz0 = sinP;
+          const ny = cosA * ny0 - sinA * nz0;
+          const nz = sinA * ny0 + cosA * nz0;
+          const illum = nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2];
 
-const pix = ['.', ',', '-', '~', ':', ';', '=', '*', '$', '@'];
-const IV = [[-1 / Math.sqrt(3)], [-1 / Math.sqrt(3)], [1 / Math.sqrt(3)]];
-
-const RESO = [18,18]; // Resolution of the screen displaying the torus
-const elem = document.getElementById('donut');
-
-function draw_torus(R_x) {
-  const screen = Array.from({ length: RESO[0] }, () => Array.from({ length: RESO[1] }, () => ' '));
-  const scre_z = Array.from({ length: RESO[0] }, () => Array.from({ length: RESO[1] }, () => -Infinity));
-
-  // Rotation of the torus
-  const Rot_x = [    [1, 0, 0],
-    [0, Math.cos(R_x), -Math.sin(R_x)],
-    [0, Math.sin(R_x), Math.cos(R_x)],
-  ];
-
-  let THETA = 0;
-  let PHI = 0;
-  while (THETA < 2 * Math.PI) {
-    while (PHI < 2 * Math.PI) {
-      const P = [        [(R_TOR - R_DON * Math.cos(PHI)) * Math.cos(THETA)],
-        [(R_TOR - R_DON * Math.cos(PHI)) * Math.sin(THETA)],
-        [R_DON * Math.sin(PHI)],
-      ];
-      P[0][0] = (R_TOR - R_DON * Math.cos(PHI)) * Math.cos(THETA);
-      P[1][0] = (R_TOR - R_DON * Math.cos(PHI)) * Math.sin(THETA);
-      P[2][0] = R_DON * Math.sin(PHI);
-
-      const rotatedP = multiplyMatrix(Rot_x, P);
-
-      const x = rotatedP[0][0];
-      const y = rotatedP[1][0];
-      const z = rotatedP[2][0];
-
-      const xc = Math.floor(x + RESO[0] / 2);
-      const yc = Math.floor(y + RESO[1] / 2);
-
-      if (z > scre_z[xc][yc]) {
-        const norm = [          [-Math.cos(THETA) * Math.cos(PHI)],
-          [-Math.sin(THETA) * Math.cos(PHI)],
-          [Math.sin(PHI)],
-        ];
-
-        const rotatedNorm = multiplyMatrix(Rot_x, norm);
-
-        let illum = 0;
-        for (let i = 0; i < 3; i++) {
-          illum += rotatedNorm[i][0] * IV[i][0];
+          const shade = Math.min(Math.max(Math.floor(illum * 10), 0), SHADES.length - 1);
+          screen[row][col] = SHADES[shade];
         }
-
-        let il_idx = Math.floor(illum / 0.1);
-        if(il_idx < 0){
-          il_idx = 0;
-        }
-        screen[xc][yc] = pix[il_idx == 10 ? 9 : il_idx];
-        if(screen[xc][yc] == undefined){
-          console.error(xc, yc, il_idx);
-        }
-        scre_z[xc][yc] = z;
       }
-      PHI += INC;
+
+      // Double each character so the cells come out roughly square.
+      elem.textContent = screen.map(row => row.map(c => c + c).join("")).join("\n");
     }
-    PHI = 0;
-    THETA += INC;
-  }
 
-  let disp = "";
-
-  for (const row of screen) {
-    // disp += (row.join('')) + "\n";
-    for (const cr of row) {
-      if(cr == NaN){
-        console.error("what");
-      }
-      disp += (cr+cr);
-    }
-    disp += "\n";
-  }
-
-  elem.textContent = disp;
-
-}
-
-let Rot_X = 0;
-
-function print_tor(){
-  draw_torus(Rot_X);
-  Rot_X -= 0.04;
-  if (Rot_X > (2*Math.PI)){
-    Rot_X = Rot_X - 2*Math.PI;
-  }
-}
-
-setInterval(print_tor, 17);
+    let angle = 0;
+    const frame = () => {
+      draw(angle);
+      angle = (angle - 0.04) % (2 * Math.PI);
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  })();
 </script>
