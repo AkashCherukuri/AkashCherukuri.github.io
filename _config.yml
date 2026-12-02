@@ -295,4 +295,3 @@ defaults:
       layout: single
       author_profile: True
 
-theme: jekyll-theme-cayman
