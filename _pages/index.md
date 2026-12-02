@@ -37,7 +37,7 @@ intro1:
     </div>
   </div>
   <div class="dp">
-    <img src="/assets/images/me.jpeg" style="opacity: 0.75; border-radius: 10%;">
+    <img src="/assets/images/me.jpeg" class="home-img">
   </div>
 </div>
 
@@ -142,7 +142,7 @@ I have experience working with various frontend technologies including <span sty
 <!-- DND Stuff here -->
 <div class="container">
   <div class="image">
-    <img src="/assets/images/dnd.jpg" style="opacity: 0.75; border-radius: 10%;">
+    <img src="/assets/images/dnd.jpg" class="home-img">
   </div>
   <div class="text" style="text-align: left;">
     <p>
@@ -166,14 +166,14 @@ I have experience working with various frontend technologies including <span sty
     <p>I cherish playing video games that have <span style="color: #9be3c3;">great storylines</span>, <span style="color: #9be3c3;">unique gameplay mechanics</span>, or are just really <span style="color: #9be3c3;">fun to play</span>. I'm so into them that I even made a special tab at the top! If you're interested, feel free to <a href="/reviews">check it out</a>!</p>
   </div>
   <div class="image">
-    <img src="/assets/images/Home/cb.png" style="opacity: 0.75; border-radius: 10%;">
+    <img src="/assets/images/Home/cb.png" class="home-img">
   </div>
 </div>
 
 <hr>
 <div style="text-align: center; padding-top: 40px;">
   That's all for now. Feel free to <a href="/feedback">contact me</a> if you wanna get in touch or just chat. <br>
-  <img id="skull_anim" style="max-height: 40vh; max-width: 50wh; padding-top: 40px;">
+  <img id="skull_anim" style="max-height: 40vh; max-width: 50vw; padding-top: 40px;">
 </div>
 
 <script>

@@ -54,12 +54,18 @@
 </div>
 
 <script>
-  let splash_img = document.getElementById("page-hero-overlay")
+  // Parallax only where the background is fixed (see .page__hero--overlay in _page.scss).
+  (function () {
+    const splash_img = document.getElementById("page-hero-overlay");
+    const parallaxQuery = window.matchMedia("(hover: hover) and (min-width: 769px)");
 
-  window.addEventListener("scroll", function(){
-    let scrollPos = window.scrollY;
-    splash_img.style.backgroundPositionY = "-"  + scrollPos/3 + "px";
-    // console.log(window.scrollY);
-  });
-  
+    window.addEventListener("scroll", function () {
+      if (!parallaxQuery.matches) return;
+      splash_img.style.backgroundPositionY = "-" + window.scrollY / 3 + "px";
+    }, { passive: true });
+
+    parallaxQuery.addEventListener("change", function () {
+      if (!parallaxQuery.matches) splash_img.style.backgroundPositionY = "";
+    });
+  })();
 </script>

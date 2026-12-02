@@ -19,8 +19,9 @@
     cursor: pointer;
     position: relative;
     width: 95%;
+    max-width: 32rem;
     border-radius: 7%;
-    border: 0.5vmin solid var(--border);
+    border: clamp(2px, 0.5vmin, 4px) solid var(--border);
   }
   
   .card:hover:before {
@@ -74,9 +75,9 @@
       transparent 5%
     );
     background-position: 0% 0%;
-    background-size: 5vmin 5vmin;
+    background-size: clamp(16px, 5vmin, 40px) clamp(16px, 5vmin, 40px);
     height: 100%;
-    padding: 5vmin;
+    padding: clamp(1rem, 5vmin, 2.5rem);
     position: relative;
     transition: background-position 350ms ease;
     width: 100%;
@@ -91,17 +92,17 @@
   }
   
   .card:hover .card-title{
-    font-size: 6vmin;
+    font-size: clamp(1.3rem, 6vmin, 2.65rem);
   }
 
   .card-title {
-    font-size: 5.7vmin;
+    font-size: clamp(1.25rem, 5.7vmin, 2.5rem);
     transition: font-size 350ms ease;
   }
 
   .card-subtitle {
-    font-size: 3vmin;
-    margin-top: 2vmin;
+    font-size: clamp(0.8rem, 3vmin, 1.3rem);
+    margin-top: clamp(0.5rem, 2vmin, 1rem);
     padding-top: 3%;
   }
   
@@ -117,9 +118,9 @@
   .card-icon {
     bottom: 0px;
     color: rgba(255, 255, 255, 0.5);
-    font-size: 7vmin;
+    font-size: clamp(1.5rem, 7vmin, 3rem);
     left: 0px;
-    margin: 5vmin;
+    margin: clamp(1rem, 5vmin, 2.5rem);
     position: absolute;
     transition: color 250ms ease;
     z-index: 2;
@@ -141,7 +142,20 @@
     translate: -50% -50%;
     border-radius: 50%;
     filter: blur(200px);
-    overflow: scroll;
+    pointer-events: none;
+  }
+
+  // Touch screens: no hover, so show the card subtitle up front and drop the
+  // cursor-following blob (it only ever sits in the middle of the page there).
+  @media (hover: none) {
+    .card > .card-content > .card-subtitle > .card-subtitle-word {
+      opacity: 1;
+      transform: none;
+    }
+
+    #blob {
+      display: none;
+    }
   }
 
   @keyframes rotate{

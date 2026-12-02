@@ -5,33 +5,37 @@ layout: splash
 ---
 
 <!-- divs for the header page -->
-<div id="right" class="side">
-  <div class="title">
-    Getting things done 
-    <span id="fancy">right.</span>   
+<div id="slider" class="slider">
+  <div id="right" class="side">
+    <div class="title">
+      Getting things done 
+      <span id="fancy">right.</span>   
+    </div>
   </div>
-</div>
-<div id="left" class="side">
-  <div class="title">
-    Getting things done 
-    <span id="fancy">quick.</span>   
+  <div id="left" class="side">
+    <div class="title">
+      Getting things done 
+      <span id="fancy">quick.</span>   
+    </div>
   </div>
 </div>
 
 <script>
+  const slider = document.getElementById("slider");
   const left = document.getElementById("left");
 
   const onMove = e => {
-    const perc = e.clientX / window.innerWidth * 100;
+    const rect = slider.getBoundingClientRect();
+    const perc = Math.min(Math.max((e.clientX - rect.left) / rect.width * 100, 0), 100);
 
     left.style.width = `${perc}%`;
   }
 
-  document.onmousemove = e => onMove(e);
-  document.ontouchmove = e => onMove(e.touches[0]);
+  document.addEventListener("pointermove", onMove, { passive: true });
+  document.addEventListener("touchmove", e => onMove(e.touches[0]), { passive: true });
 </script>
 
-<div id="prj-body" style="padding-top: 110vh;">
+<div id="prj-body">
 
 <!-- Cards for projects and stuff -->
 <div id="pcard-body">

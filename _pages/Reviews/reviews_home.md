@@ -39,10 +39,13 @@ excerpt: >
 <script>
   // Get all gameSumm elements
   var gameSumms = document.querySelectorAll('.gameSumm');
+  // The expand-on-hover effect is desktop only; on touch/narrow screens the CSS shows the summary.
+  var hoverQuery = window.matchMedia('(hover: hover) and (min-width: 769px)');
 
   // Add event listener to each gameSumm
   gameSumms.forEach(function(gameSumm) {
       gameSumm.addEventListener('mouseenter', function(event) {
+          if (!hoverQuery.matches) return;
           // Get the corresponding buttonBox element
           var buttonBox = event.currentTarget.querySelector('.buttonBox');
           var summ = event.currentTarget.querySelector('.summ');
@@ -59,6 +62,7 @@ excerpt: >
       });
 
       gameSumm.addEventListener('mouseleave', function(event) {
+          if (!hoverQuery.matches) return;
           // Get the corresponding buttonBox element
           var buttonBox = event.currentTarget.querySelector('.buttonBox');
           var summ = event.currentTarget.querySelector('.summ');

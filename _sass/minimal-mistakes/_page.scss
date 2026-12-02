@@ -293,7 +293,17 @@ body {
     background-repeat: no-repeat;
     // background-position: center;
     background-attachment: fixed;
-    height: 110vh;
+    // min-height (not height) so the title/buttons never spill out of the image
+    // on narrow screens; svh accounts for mobile browser URL bars.
+    min-height: 100vh;
+    min-height: 100svh;
+
+    // Fixed backgrounds are broken on mobile browsers (iOS renders them zoomed
+    // in), and the JS parallax relies on them, so fall back to a plain cover image.
+    @media (hover: none), (max-width: #{$medium}) {
+      background-attachment: scroll;
+      background-position: center;
+    }
     -webkit-animation: $intro-transition;
     animation: $intro-transition;
     -webkit-animation-delay: 0.25s;
@@ -688,12 +698,31 @@ body {
   display: flex;
   flex-direction: row;
   align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+
+  // Stack text and image on narrow screens instead of squeezing two 50% columns.
+  @media (max-width: #{$medium}) {
+    flex-direction: column;
+
+    // Keep the image above its text whichever order they appear in the markup.
+    .image,
+    .dp {
+      order: -1;
+    }
+  }
 }
 
 .container .text {
-  width: 50%;
-  padding: 10px;
+  flex: 1 1 50%;
+  min-width: 0;
+  padding: 0.5rem;
   text-align: center;
+
+  @media (max-width: #{$medium}) {
+    flex-basis: auto;
+    width: 100%;
+  }
 }
 
 .container .dp {
@@ -701,22 +730,38 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding: 0 1rem;
 }
 
 .container .image {
-  width: 50%;
+  flex: 1 1 50%;
+  min-width: 0;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding-left: 20px;
-  padding-right: 20px;
+  padding: 0 1rem;
+
+  @media (max-width: #{$medium}) {
+    flex-basis: auto;
+    width: 100%;
+    max-width: 28rem;
+  }
+}
+
+// Images used inside .container / .dp on the home page.
+.home-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  opacity: 0.75;
+  border-radius: 10%;
 }
 
 .image-button {
   background-size: cover;
-  padding: 3em 4em;
+  background-position: center;
+  padding: clamp(2em, 6vw, 3em) clamp(2em, 8vw, 4em);
+  max-width: 100%;
   border-radius: 10%;
   cursor: pointer;
   filter: grayscale(100%);
@@ -761,24 +806,43 @@ body {
 }
 
 // Style for moving review
-.gameSumm{
+.gameSumm {
   display: flex;
   align-items: center;
+  gap: 1rem;
   padding-top: 25px;
   padding-bottom: 25px;
 }
 
-.buttonBox{
+.buttonBox {
   box-sizing: border-box;
   text-align: center;
   transition: width 0.3s;
   width: 100%;
 }
 
-.summ{ 
+.summ {
   display: none;
   width: 0;
-  height: 25vh;
   opacity: 0;
   transition: width 0.3s, opacity 0.5s;
+}
+
+// No hover on touch screens and no room for side-by-side on narrow ones:
+// stack the button and always show the summary below it.
+@media (hover: none), (max-width: #{$medium}) {
+  .gameSumm {
+    flex-direction: column;
+  }
+
+  .gameSumm .buttonBox,
+  .gameSumm .summ {
+    width: 100% !important;
+  }
+
+  .gameSumm .summ {
+    display: block !important;
+    opacity: 1 !important;
+    text-align: center;
+  }
 }

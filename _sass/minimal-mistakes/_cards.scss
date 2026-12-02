@@ -20,6 +20,17 @@
     grid-area: 2/3/3/4;
 }
 
+// Single column on narrow screens: drop the hand-placed 3-column grid.
+@media (max-width: #{$medium}) {
+    #pcard-body{
+        grid-template-columns: 1fr;
+    }
+
+    #pcard-body .pcard{
+        grid-area: auto;
+    }
+}
+
 .pcard{
     width: 100%;
     aspect-ratio:  1.6/1;
@@ -46,6 +57,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 1rem;
+    text-align: center;
 }
 
 .pcard-content::before{
@@ -67,4 +80,12 @@
 
 .pcard-content:hover::before{
     opacity: 1;
+}
+
+// ASCII donut on the projects page: shrink it to fit small screens.
+#donut{
+    overflow-x: auto;
+    font-size: clamp(0.55rem, 2.6vw, 1rem);
+    line-height: 1.2;
+    background: transparent;
 }

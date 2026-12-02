@@ -6,28 +6,47 @@
     --font-right: #9be3c3;
 }
 
-.side{
+// Full-bleed wrapper that sits in normal flow right under the masthead,
+// so the content below doesn't need a hard-coded padding to clear it.
+.slider{
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
     height: 100vh;
+    height: 100svh;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    border-bottom: 1px solid mix(#fff, $background-color, 20%);
+}
+
+.side{
+    height: 100%;
     width: 100%;
     text-align: center;
     display: grid;
     place-items: center;
     position: absolute;
-    top: 8vh;
+    top: 0;
     left: 0;
     overflow: hidden;
-    border-bottom: 1px solid mix(#fff, $background-color, 20%);
 }
 
+// Both layers place the title at the same viewport position, so it stays
+// aligned while the left layer is clipped by the slider.
 .side .title{
-    font-size: $type-size-1;
-    font-family: "Roboto";
+    font-size: clamp(1.75rem, 6vw, #{$type-size-1});
+    font-family: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
     font-weight: bolder;
     margin: 0px 20vw;
     width: 60vw;
     text-align: left;
     position: absolute;
     left: 0;
+
+    @media (max-width: #{$small}) {
+        margin: 0px 10vw;
+        width: 80vw;
+    }
 }
 
 #left{
