@@ -1,3 +1,20 @@
+# AkashCherukuri.github.io
+
+Personal site, built with Jekyll on a vendored copy of the Minimal Mistakes theme (below).
+
+## Local development
+
+```bash
+sudo apt install ruby-dev ruby-bundler build-essential zlib1g-dev   # one-time (Ubuntu)
+bundle config set --local path vendor/bundle                         # keep gems inside the repo (gitignored)
+bundle install
+bundle exec jekyll serve --livereload                                # http://localhost:4000
+```
+
+`_site/` is build output and is not committed; GitHub Pages builds the site from source on push to `master`.
+
+---
+
 # [Minimal Mistakes Jekyll theme](https://mmistakes.github.io/minimal-mistakes/)
 
 [![LICENSE](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://raw.githubusercontent.com/mmistakes/minimal-mistakes/master/LICENSE)
